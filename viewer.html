@@ -117,13 +117,13 @@
         }
         body.focus-mode #book { transform: rotateX(0deg); }
         body.focus-mode #scene { perspective: none; }
-        body.focus-mode .face.back { display: none; }
         body.focus-mode .leaf { display: none; }
         body.focus-mode .leaf.focus-visible { display: block; }
-        body.focus-mode .leaf.focus-current { z-index: 20 !important; }
-        body.focus-mode .leaf.focus-companion { z-index: 10 !important; }
+        /* Keep .leaf inline z-index from setTransform() authoritative in focus mode. */
         body.focus-mode .leaf.focus-transition { display: block; }
         body.focus-mode #book.focus-panning { transition: transform 360ms cubic-bezier(.22,.75,.25,1); }
+        body.mode-camera-transition #scene { perspective: 3000px; }
+        body.mode-camera-transition .leaf { display: block !important; }
         @media (max-width: 640px) { body.focus-mode .leaf.focus-companion { opacity: .78; } }
         @media (prefers-reduced-motion: reduce) { body.focus-mode #book.focus-panning { transition-duration: 0.01ms; } }
 
@@ -651,7 +651,7 @@
 
     const i18n = {
         'zh-TW': {
-            titles: { zaojiao: '社會系列・藻礁保衛戰', shigo: '親子系列・海客石滬', zaojiao_story: '桃園戶海系列・藻礁繪本', penghu_shihu: '桃園戶海系列・石滬爺爺說故事', nautilus: '桃園戶海系列・活化石的心聲—鸚鵡螺', chequbei: '桃園戶海系列・守護海中玫瑰—硨磲貝' },
+            titles: { zaojiao: '社會系列・藻礁保衛戰', shigo: '親子系列・海客石滬', zaojiao_story: '桃園戶海系列・藻礁繪本', penghu_shihu: '桃園戶海系列・石滬爺爺說故事', nautilus: '桃園戶海系列・活化石的心聲—鸚鵡螺', chequbei: '桃園戶海系列・守護海中玫瑰—硨磲貝', jiji: '桃園戶海系列・暴躁章魚吉吉', tern: '桃園戶海系列・黑嘴端鳳頭燕鷗' },
             loading: '正在準備繪本內容...',
             prev: '← 上一頁',
             next: '下一頁 →',
@@ -663,7 +663,7 @@
             closeEnglish: '關閉英文翻譯'
         },
         'en': {
-            titles: { zaojiao: 'Social Series: Algal Reef Defense', shigo: 'Parenting Series: Shigo Stone Weir', zaojiao_story: 'Taoyuan Coastal Series: Algal Reef Picture Book', penghu_shihu: 'Taoyuan Coastal Series: Grandpa Stone Weir Tells a Story', nautilus: 'Taoyuan Coastal Series: Voice of a Living Fossil: The Nautilus', chequbei: 'Taoyuan Coastal Series: Guardians of the Sea Rose: Giant Clam' },
+            titles: { zaojiao: 'Social Series: Algal Reef Defense', shigo: 'Parenting Series: Shigo Stone Weir', zaojiao_story: 'Taoyuan Coastal Series: Algal Reef Picture Book', penghu_shihu: 'Taoyuan Coastal Series: Grandpa Stone Weir Tells a Story', nautilus: 'Taoyuan Coastal Series: Voice of a Living Fossil: The Nautilus', chequbei: 'Taoyuan Coastal Series: Guardians of the Sea Rose: Giant Clam', jiji: 'Taoyuan Coastal Series: The Bad-Tempered Octopus, Jiji', tern: 'Taoyuan Coastal Series: Chinese Crested Tern' },
             loading: 'Preparing book content...',
             prev: '← Prev',
             next: 'Next →',
@@ -841,6 +841,7 @@
     let stripCueObserver = null;
     let stripLayoutRebuildQueued = false;
     let modeTransitionInProgress = false;
+    let bookRebuildPending = false;
     function updatePageEnglishStrips() {
         if (!hasPageEnglishStrips || legacyPanelEnabled) return;
         const strips = document.getElementById('page-english-strips');
@@ -1248,7 +1249,7 @@
 
     const TOTAL_PAGES  = pagesData.length;
     // Bump this whenever page image assets are regenerated so visitors do not see stale scans.
-    const IMAGE_VERSION = '20261119-chequbei-v1';
+    const IMAGE_VERSION = ['tern', 'jiji'].includes(bookKey) ? '20261201-content-v1' : '20261119-chequbei-v1';
     const imageUrl = (page) => `${page.image}?v=${IMAGE_VERSION}`;
     const TOTAL_LEAVES = Math.ceil(TOTAL_PAGES / 2);
     // This book has no back cover after its final spread, so do not expose a blank page.
@@ -1301,6 +1302,8 @@
     const book    = document.getElementById('book');
     const leftBg  = document.getElementById('left-bg');
     const leaves  = [];
+    let baseLeafWidth = 0;
+    let modeScale = 1;
     let isDragging = false, currentDragLeaf = null, dragPointerId = null;
     let focusSwipe = null;
     let suppressFocusClickUntil = 0;
@@ -1315,18 +1318,47 @@
 
     function clampPan() {
         const sceneRect = document.getElementById('scene').getBoundingClientRect();
-        const maxX = Math.max(0, (book.offsetWidth * zoomScale - sceneRect.width) / 2 + 24);
-        const maxY = Math.max(0, (book.offsetHeight * zoomScale - sceneRect.height) / 2 + 24);
+        const effectiveScale = zoomScale * modeScale;
+        const maxX = Math.max(0, (book.offsetWidth * effectiveScale - sceneRect.width) / 2 + 24);
+        const maxY = Math.max(0, (book.offsetHeight * effectiveScale - sceneRect.height) / 2 + 24);
         panX = Math.max(-maxX, Math.min(maxX, panX));
         panY = Math.max(-maxY, Math.min(maxY, panY));
     }
 
-    function applyBookViewport() {
-        clampPan();
-        const focusOffset = readingMode === 'focus' && focusPage > 1
-            ? (focusPage % 2 === 0 ? 1 : -1) * (book.offsetWidth / 4)
-            : 0;
-        book.style.transform = `translate3d(${panX + focusOffset}px, ${panY}px, 0) scale(${zoomScale}) rotateX(${readingMode === 'focus' ? 0 : 4}deg)`;
+    function applyBookViewport(focusPageOverride = null) {
+        const scene = document.getElementById('scene');
+        const sceneRect = scene.getBoundingClientRect();
+        const targetPage = readingMode === 'focus' ? (focusPageOverride ?? focusPage) : null;
+        const targetFace = targetPage === null ? null : [...book.querySelectorAll('.face img[alt^="第"]')]
+            .find(image => image.alt === `第${targetPage}頁`)?.closest('.face');
+        const transformFor = (x, y, scale) =>
+            `translate3d(${x}px, ${y}px, 0) scale(${scale}) rotateX(${readingMode === 'focus' ? 0 : 4}deg)`;
+
+        if (!targetFace) {
+            clampPan();
+            book.style.transform = transformFor(panX, panY, zoomScale * modeScale);
+            return;
+        }
+
+        // In focus mode the camera aims at the real printed face, not a guessed
+        // quarter-book offset. Measure after applying the effective zoom so this
+        // also works for a rotated back face and for book-specific modeScale.
+        const effectiveScale = zoomScale * modeScale;
+        book.style.transform = transformFor(0, 0, effectiveScale);
+        const faceRect = targetFace.getBoundingClientRect();
+        const sceneCenterX = sceneRect.left + sceneRect.width / 2;
+        const sceneCenterY = sceneRect.top + sceneRect.height / 2;
+        const centeredX = sceneCenterX - (faceRect.left + faceRect.width / 2);
+        const centeredY = sceneCenterY - (faceRect.top + faceRect.height / 2);
+
+        // Keep the gesture offsets intact, but constrain them to the remaining
+        // safe travel around the focused face whenever it fits the scene. If a
+        // user zooms beyond that, pan remains available over the enlarged page.
+        const maxPanX = Math.abs(sceneRect.width - faceRect.width) / 2;
+        const maxPanY = Math.abs(sceneRect.height - faceRect.height) / 2;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+        book.style.transform = transformFor(centeredX + panX, centeredY + panY, effectiveScale);
     }
 
     function touchPoints() {
@@ -1365,13 +1397,16 @@
     function updateFocusVisibility(extraPages = []) {
         if (readingMode !== 'focus') return;
         const companion = focusCompanionPage();
-        const visible = new Set([focusPage, companion, ...extraPages].filter(Boolean));
+        const visible = new Set([focusPage, companion, ...extraPages]
+            .filter(Boolean).map(page => Math.floor((page - 1) / 2)));
+        const currentLeaf = Math.floor((focusPage - 1) / 2);
+        const companionLeaf = companion ? Math.floor((companion - 1) / 2) : -1;
+        const transitionLeaves = new Set(extraPages.map(page => Math.floor((page - 1) / 2)));
         leaves.forEach((leaf, index) => {
-            const page = index + 1;
-            leaf.el.classList.toggle('focus-visible', visible.has(page));
-            leaf.el.classList.toggle('focus-current', page === focusPage);
-            leaf.el.classList.toggle('focus-companion', page === companion);
-            leaf.el.classList.toggle('focus-transition', extraPages.includes(page));
+            leaf.el.classList.toggle('focus-visible', visible.has(index));
+            leaf.el.classList.toggle('focus-current', index === currentLeaf);
+            leaf.el.classList.toggle('focus-companion', index === companionLeaf);
+            leaf.el.classList.toggle('focus-transition', transitionLeaves.has(index));
         });
     }
 
@@ -1379,92 +1414,43 @@
         return page <= 1 ? 1 : (page % 2 === 0 ? page : page - 1);
     }
 
-    function focusLeaf(page = focusPage) {
-        return leaves[page - 1]?.el || null;
-    }
+    function waitForBookCamera(duration, reducedMotion = false, focusPageOverride = null, turn = null) {
+        const currentTransform = book.style.transform;
+        const currentBookTransition = book.style.transition;
+        let destinationTransform;
 
-    function faceForPage(page, mode = readingMode, pageLeaves = leaves) {
-        if (mode === 'focus') return pageLeaves[page - 1]?.el.querySelector('.face.front') || null;
-        if (page === 1) return pageLeaves[0]?.el.querySelector('.face.front') || null;
-        const leafIndex = page % 2 === 0 ? page / 2 - 1 : (page - 1) / 2;
-        const face = page % 2 === 0 ? '.face.back' : '.face.front';
-        return pageLeaves[leafIndex]?.el.querySelector(face) || null;
-    }
-
-    function printedSpreadPages(page) {
-        if (page <= 1) return [1];
-        const leftPage = page % 2 === 0 ? page : page - 1;
-        return [leftPage, leftPage + 1].filter(number => number <= TOTAL_PAGES);
-    }
-
-    function rectUnion(rectangles) {
-        if (!rectangles.length) return null;
-        const left = Math.min(...rectangles.map(rect => rect.left));
-        const top = Math.min(...rectangles.map(rect => rect.top));
-        const right = Math.max(...rectangles.map(rect => rect.right));
-        const bottom = Math.max(...rectangles.map(rect => rect.bottom));
-        return { left, top, right, bottom, width: right - left, height: bottom - top };
-    }
-
-    function makeModeZoomGhost(pages) {
-        const visiblePages = pages.filter(item => item.face && item.rect?.width > 0 && item.rect?.height > 0);
-        const bounds = rectUnion(visiblePages.map(item => item.rect));
-        if (!bounds || bounds.width <= 0 || bounds.height <= 0) return null;
-        const ghost = document.createElement('div');
-        ghost.className = 'mode-zoom-ghost-spread';
-        Object.assign(ghost.style, {
-            position: 'fixed', left: `${bounds.left}px`, top: `${bounds.top}px`,
-            width: `${bounds.width}px`, height: `${bounds.height}px`,
-            margin: '0', transform: 'none', overflow: 'visible',
-            zIndex: '350', pointerEvents: 'none'
-        });
-
-        for (const { page, face, rect } of visiblePages) {
-            const ghostPage = face.cloneNode(true);
-            // A back-face clone would inherit `display:none` in focus mode and
-            // retain its 180° transform. Keep each scan flat and front-facing.
-            ghostPage.classList.remove('back');
-            ghostPage.classList.add('front', 'mode-zoom-ghost-page');
-            ghostPage.dataset.page = String(page);
-            const sourceLeaf = face.closest('.leaf');
-            ghostPage.style.position = 'absolute';
-            ghostPage.style.left = `${((rect.left - bounds.left) / bounds.width) * 100}%`;
-            ghostPage.style.top = `${((rect.top - bounds.top) / bounds.height) * 100}%`;
-            ghostPage.style.width = `${(rect.width / bounds.width) * 100}%`;
-            ghostPage.style.height = `${(rect.height / bounds.height) * 100}%`;
-            ghostPage.style.margin = '0';
-            ghostPage.style.transform = 'none';
-            ghostPage.style.transformOrigin = 'top left';
-            ghostPage.style.backfaceVisibility = 'visible';
-            ghostPage.style.webkitBackfaceVisibility = 'visible';
-            ghostPage.style.opacity = sourceLeaf ? getComputedStyle(sourceLeaf).opacity : '1';
-            ghostPage.querySelectorAll('*').forEach(node => { node.style.pointerEvents = 'none'; });
-            ghost.append(ghostPage);
+        // Calculate the camera endpoint from the target leaf's settled angle.
+        // During a cross-spread turn, the printed back face changes sides as the
+        // canonical leaf flips; measuring it before that flip causes a half-page
+        // (one leaf-width) offset after the animation completes.
+        book.style.transition = 'none';
+        if (turn?.leaf) setTransform(turn.leaf, turn.angle);
+        applyBookViewport(focusPageOverride);
+        destinationTransform = book.style.transform;
+        if (turn?.leaf) setTransform(turn.leaf, turn.previousAngle);
+        book.style.transform = currentTransform;
+        book.style.transition = reducedMotion ? 'none' : `transform ${duration}ms cubic-bezier(.22,.75,.25,1)`;
+        void book.offsetWidth;
+        book.style.transform = destinationTransform;
+        if (reducedMotion) {
+            book.style.transition = currentBookTransition;
+            return Promise.resolve();
         }
-        return { element: ghost, pages: visiblePages, bounds };
-    }
-
-    function animateModeZoomGhost(ghostSpread, targetPages, duration = 380) {
-        if (!ghostSpread || !targetPages.length) return null;
-        const targetFaces = targetPages.map(({ page }) => faceForPage(page));
-        if (targetFaces.some(face => !face)) return null;
-        const targetRects = targetFaces.map(face => face.getBoundingClientRect());
-        const targetBounds = rectUnion(targetRects);
-        if (!targetBounds || targetBounds.width <= 0 || targetBounds.height <= 0) return null;
-        const originalVisibility = targetFaces.map(face => face.style.visibility);
-        targetFaces.forEach(face => { face.style.visibility = 'hidden'; });
-        document.body.append(ghostSpread.element);
-        const animation = ghostSpread.element.animate([
-            { left: `${ghostSpread.bounds.left}px`, top: `${ghostSpread.bounds.top}px`, width: `${ghostSpread.bounds.width}px`, height: `${ghostSpread.bounds.height}px` },
-            { left: `${targetBounds.left}px`, top: `${targetBounds.top}px`, width: `${targetBounds.width}px`, height: `${targetBounds.height}px` }
-        ], { duration, easing: 'cubic-bezier(.22,.75,.25,1)', fill: 'both' });
-        return {
-            animation,
-            cleanup() {
-                targetFaces.forEach((face, index) => { face.style.visibility = originalVisibility[index]; });
-                ghostSpread.element.remove();
-            }
-        };
+        return new Promise(resolve => {
+            let settled = false;
+            const finish = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(fallback);
+                book.removeEventListener('transitionend', onEnd);
+                resolve();
+            };
+            const onEnd = event => {
+                if (event.target === book && event.propertyName === 'transform') finish();
+            };
+            const fallback = setTimeout(finish, duration + 80);
+            book.addEventListener('transitionend', onEnd);
+        });
     }
 
     function beginPinchGesture() {
@@ -1491,7 +1477,9 @@
         book.querySelectorAll('.leaf').forEach(el => el.remove());
         leaves.length = 0;
 
-        const leafCount = readingMode === 'focus' ? TOTAL_PAGES : TOTAL_LEAVES;
+        const leafCount = TOTAL_LEAVES;
+        baseLeafWidth = leafW;
+        modeScale = 1;
         for (let i = 0; i < leafCount; i++) {
             const leaf = document.createElement('div');
             leaf.className = 'leaf';
@@ -1499,14 +1487,12 @@
             leaf.style.width  = leafW + 'px';
             leaf.style.height = leafH + 'px';
             // Leaves sit on the RIGHT half (spine = left edge of leaf = center of book)
-            const pageNumber = i + 1;
-            const focusPageLeft = pageNumber === 1 ? leafW / 2 : (pageNumber % 2 === 0 ? 0 : leafW);
-            leaf.style.left = (readingMode === 'focus' ? focusPageLeft : leafW) + 'px';
+            leaf.style.left = leafW + 'px';
             leaf.style.top  = '0px';
 
-            const frontPage = pagesData[readingMode === 'focus' ? i : i * 2];
-            const backPage  = readingMode === 'focus' ? null : pagesData[i * 2 + 1];
-            const frontPageNumber = readingMode === 'focus' ? i + 1 : i * 2 + 1;
+            const frontPage = pagesData[i * 2];
+            const backPage  = pagesData[i * 2 + 1];
+            const frontPageNumber = i * 2 + 1;
             const backPageNumber = i * 2 + 2;
 
             const frontImg = frontPage
@@ -1539,7 +1525,7 @@
 
         // Assign the initial stack only after every leaf exists so the cover
         // uses the final leaf count and stays above the later pages on first paint.
-        leaves.forEach(obj => setTransform(obj, readingMode === 'focus' ? 0 : (obj.index < focusSpreadFlipCount() ? -180 : 0)));
+        leaves.forEach(obj => setTransform(obj, obj.index < focusSpreadFlipCount() ? -180 : 0));
         if (readingMode === 'focus') updateFocusVisibility();
 
         fitPageEnglishBoxes();
@@ -1607,21 +1593,51 @@
     }
 
     // ── Flip ──
-    function flipTo(obj, targetAngle, dur = 440) {
-        if (navigationBusy) return;
-        navigationBusy = true;
-        updateUI();
-        if (USE_INCREMENTAL_PRELOAD && targetAngle === -180) {
-            preloadPageRange((obj.index + 1) * (readingMode === 'focus' ? 1 : 2), PRELOAD_AHEAD);
-        }
-        obj.el.style.transition = `transform ${dur}ms cubic-bezier(0.25,0.8,0.25,1)`;
-        setTransform(obj, targetAngle, true);
-        setTimeout(() => {
-            obj.el.style.transition = '';
-            setTransform(obj, targetAngle); // commit
-            navigationBusy = false;
-            updateUI();
-        }, dur + 10);
+    function flipTo(obj, targetAngle, dur = 440, { preserveBusy = false } = {}) {
+        if (navigationBusy && !preserveBusy) return Promise.resolve(false);
+        const previousAngle = obj.angle;
+        const previousTransition = obj.el.style.transition;
+        return new Promise(resolve => {
+            let timer = null;
+            const release = () => {
+                try { obj.el.style.transition = previousTransition; }
+                catch (error) { console.error('Page flip transition cleanup failed:', error); }
+                navigationBusy = preserveBusy;
+                try { updateUI(); }
+                catch (error) { console.error('Page flip UI update failed:', error); }
+                if (!navigationBusy && !modeTransitionInProgress) flushPendingBookRebuild();
+            };
+            try {
+                navigationBusy = true;
+                updateUI();
+                if (USE_INCREMENTAL_PRELOAD && targetAngle === -180) {
+                    preloadPageRange((obj.index + 1) * 2, PRELOAD_AHEAD);
+                }
+                obj.el.style.transition = `transform ${dur}ms cubic-bezier(0.25,0.8,0.25,1)`;
+                setTransform(obj, targetAngle, true);
+                timer = setTimeout(() => {
+                    let succeeded = false;
+                    try {
+                        setTransform(obj, targetAngle); // commit the canonical leaf angle
+                        succeeded = true;
+                    } catch (error) {
+                        console.error('Page flip animation failed:', error);
+                        setTransform(obj, previousAngle);
+                    } finally {
+                        release();
+                        resolve(succeeded);
+                    }
+                }, dur + 10);
+            } catch (error) {
+                if (timer !== null) clearTimeout(timer);
+                console.error('Page flip could not start:', error);
+                try { setTransform(obj, previousAngle); }
+                finally {
+                    release();
+                    resolve(false);
+                }
+            }
+        });
     }
 
     async function navigateFocus(targetPage) {
@@ -1630,47 +1646,59 @@
         const sameSpread = focusSpreadFlipCount(fromPage) === focusSpreadFlipCount(targetPage);
         navigationBusy = true;
         updateUI();
-        if (USE_INCREMENTAL_PRELOAD) {
-            const needed = [targetPage, focusCompanionPage(targetPage)].filter(Boolean);
-            await Promise.all(needed.map(page => preloadPageRange(page - 1, 1)));
-        }
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (sameSpread) {
-            focusPage = targetPage;
-            updateFocusVisibility();
-            book.classList.add('focus-panning');
-            applyBookViewport();
-            if (!reducedMotion) await new Promise(resolve => setTimeout(resolve, 370));
-            book.classList.remove('focus-panning');
-        } else {
-            const direction = targetPage > fromPage ? 1 : -1;
-            const outgoingLeaf = focusLeaf(fromPage);
-            const incomingLeaf = focusLeaf(targetPage);
-            const transitionalPages = [fromPage, focusCompanionPage(fromPage), targetPage, focusCompanionPage(targetPage)].filter(Boolean);
-            focusPage = targetPage;
-            updateFocusVisibility(transitionalPages);
-            book.classList.add('focus-panning');
-            applyBookViewport();
-            if (!reducedMotion && outgoingLeaf && incomingLeaf) {
-                const duration = 430;
-                const outgoing = outgoingLeaf.animate([
-                    { transform: 'rotateY(0deg) translateX(0)', opacity: 1 },
-                    { transform: `rotateY(${direction > 0 ? -72 : 72}deg) translateX(${direction * -36}px)`, opacity: .2 }
-                ], { duration, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'both' });
-                const incoming = incomingLeaf.animate([
-                    { transform: `translateX(${direction * 48}px)`, opacity: .2 },
-                    { transform: 'translateX(0)', opacity: 1 }
-                ], { duration, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'both' });
-                await Promise.all([outgoing.finished.catch(() => {}), incoming.finished.catch(() => {})]);
-                outgoing.cancel();
-                incoming.cancel();
+        const previousTransition = book.style.transition;
+        const previousTransform = book.style.transform;
+        const leaf = leaves[Math.floor((fromPage - 1) / 2)];
+        const previousLeafTransition = leaf?.el.style.transition || '';
+        const targetAngle = targetPage % 2 === 0 ? -180 : 0;
+        let navigationCompleted = false;
+        try {
+            if (USE_INCREMENTAL_PRELOAD) {
+                const needed = [targetPage, focusCompanionPage(targetPage)].filter(Boolean);
+                await Promise.all(needed.map(page => preloadPageRange(page - 1, 1)));
             }
-            book.classList.remove('focus-panning');
-            updateFocusVisibility();
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (sameSpread) {
+                focusPage = targetPage;
+                updateFocusVisibility();
+                book.classList.add('focus-panning');
+                await waitForBookCamera(360, reducedMotion);
+            } else {
+                if (!leaf || leaf.angle === targetAngle) return;
+                updateFocusVisibility([targetPage, focusCompanionPage(targetPage)].filter(Boolean));
+                const turnDuration = reducedMotion ? 0 : 440;
+                const cameraMove = waitForBookCamera(turnDuration, reducedMotion, targetPage,
+                    { leaf, angle: targetAngle, previousAngle: leaf.angle });
+                const pageTurn = flipTo(leaf, targetAngle, turnDuration, { preserveBusy: true });
+                const [turnCompleted] = await Promise.all([pageTurn, cameraMove]);
+                if (!turnCompleted) throw new Error('Canonical page-turn animation did not complete.');
+                focusPage = targetPage;
+                updateFocusVisibility();
+                updateUI();
+            }
+            navigationCompleted = true;
+        } catch (error) {
+            console.error('Focus page navigation failed:', error);
+        } finally {
+            try {
+                book.classList.remove('focus-panning');
+                book.style.transition = previousTransition;
+                if (leaf) leaf.el.style.transition = previousLeafTransition;
+                if (!navigationCompleted) {
+                    focusPage = fromPage;
+                    if (leaf && leaf.angle !== (fromPage % 2 === 0 ? -180 : 0)) {
+                        setTransform(leaf, fromPage % 2 === 0 ? -180 : 0);
+                    }
+                    updateFocusVisibility();
+                    book.style.transform = previousTransform;
+                }
+            } finally {
+                navigationBusy = false;
+                updateUI();
+                flushPendingBookRebuild();
+            }
         }
-        navigationBusy = false;
-        updateUI();
     }
 
     document.getElementById('btn-next').addEventListener('click', () => {
@@ -1687,56 +1715,45 @@
     book.addEventListener('click', event => {
         if (readingMode !== 'focus' || navigationBusy || Date.now() < suppressFocusClickUntil) return;
         const leaf = event.target.closest('.leaf.focus-companion');
-        if (leaf) navigateFocus(Number(leaf.dataset.index) + 1);
+        const companion = focusCompanionPage();
+        if (leaf && companion) navigateFocus(companion);
     });
     readingModeToggle.addEventListener('click', () => {
-        if (navigationBusy) return;
+        if (navigationBusy || modeTransitionInProgress) return;
         const anchorPage = readingMode === 'focus' ? focusLeftAnchor() : visiblePrintedPages()[0];
-        // The spread state is anchored to the left page, but the visual page
-        // for focus -> spread remains the currently focused page (e.g. p3
-        // travels into the right slot while the indicator anchors at p2).
-        const visualPage = readingMode === 'focus' ? focusPage : anchorPage;
-        const visualSpreadPages = printedSpreadPages(visualPage);
-        const sourcePages = visualSpreadPages.map(page => {
-            const face = faceForPage(page);
-            return { page, face, rect: face?.getBoundingClientRect() };
-        });
-        const ghostSpread = makeModeZoomGhost(sourcePages);
         navigationBusy = true;
         modeTransitionInProgress = true;
+        document.body.classList.add('mode-camera-transition');
+        // Remove focus-only z-index overrides for the duration of the camera
+        // move, so the canonical inline leaf stack remains authoritative.
+        leaves.forEach(leaf => leaf.el.classList.remove('focus-current', 'focus-companion', 'focus-transition'));
         readingMode = readingMode === 'focus' ? 'spread' : 'focus';
         applyEnglishTextSize();
         focusPage = anchorPage;
         try { localStorage.setItem(READING_MODE_KEY, readingMode); } catch (_) { /* Preference is optional. */ }
         document.body.classList.toggle('focus-mode', readingMode === 'focus');
         updateReadingModeToggle();
-        // The English-strip layout can request an async book rebuild when its
-        // available height changes. Rebuild synchronously twice here instead:
-        // the first pass measures strips for the new mode, the second applies
-        // that final space before measuring the animated destination face.
-        buildBook();
-        buildBook();
-        const flipped = anchorPage === 1 ? 0 : Math.floor(anchorPage / 2);
-        leaves.forEach((leaf, index) => setTransform(leaf, readingMode === 'focus' ? 0 : (index < flipped ? -180 : 0)));
-        updateFocusVisibility();
+        // Keep the canonical spread leaves and their physical angles intact.
+        // Mode changes only alter strip layout and the camera's fit scale/position.
+        updatePageEnglishStrips();
+        modeScale = getSize().leafW / Math.max(1, baseLeafWidth);
         updateUI();
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const targetPages = visualSpreadPages.map(page => ({ page }));
-        const transition = reducedMotion ? null : animateModeZoomGhost(ghostSpread, targetPages);
-        if (transition) {
-            transition.animation.finished.catch(() => {}).finally(() => {
-                transition.animation.cancel();
-                transition.cleanup();
+        (async () => {
+            try {
+                await waitForBookCamera(380, reducedMotion);
+            } finally {
+                document.body.classList.remove('mode-camera-transition');
+                book.style.transition = '';
+                book.classList.remove('focus-panning');
+                updateFocusVisibility();
+                updatePageEnglishStrips();
                 modeTransitionInProgress = false;
                 navigationBusy = false;
                 updateUI();
-            });
-        } else {
-            ghostSpread?.element.remove();
-            modeTransitionInProgress = false;
-            navigationBusy = false;
-            updateUI();
-        }
+                flushPendingBookRebuild();
+            }
+        })();
     });
 
     // ── Drag ──
@@ -1760,7 +1777,7 @@
         const obj = leaves[parseInt(leafEl.dataset.index)];
         if (obj.angle === 0 && obj.index >= (readingMode === 'focus' ? TOTAL_PAGES - 1 : MAX_FLIPPED_LEAVES)) return;
         if (USE_INCREMENTAL_PRELOAD && obj.angle === 0) {
-            preloadPageRange((obj.index + 1) * (readingMode === 'focus' ? 1 : 2), PRELOAD_AHEAD);
+            preloadPageRange((obj.index + 1) * 2, PRELOAD_AHEAD);
         }
         obj.el.style.transition = 'none';
         isDragging = true;
@@ -1869,16 +1886,34 @@
 
     // ── Resize ──
     function rebuildBookForAvailableSpace() {
+        if (navigationBusy || modeTransitionInProgress) {
+            bookRebuildPending = true;
+            return false;
+        }
+        bookRebuildPending = false;
+        const currentFocusPage = focusPage;
         const angles = leaves.map(l => l.angle);
         buildBook();
+        focusPage = currentFocusPage;
         angles.forEach((a, i) => { if (leaves[i]) setTransform(leaves[i], a); });
         updateUI();
+        return true;
+    }
+
+    function flushPendingBookRebuild() {
+        if (!bookRebuildPending || navigationBusy || modeTransitionInProgress) return;
+        requestAnimationFrame(() => {
+            if (!bookRebuildPending) return;
+            if (navigationBusy || modeTransitionInProgress) {
+                return;
+            }
+            rebuildBookForAvailableSpace();
+        });
     }
 
     function scheduleBookRebuild() {
-        if (modeTransitionInProgress) return;
         requestAnimationFrame(() => {
-            if (!modeTransitionInProgress) rebuildBookForAvailableSpace();
+            rebuildBookForAvailableSpace();
         });
     }
 

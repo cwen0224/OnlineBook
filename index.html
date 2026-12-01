@@ -83,12 +83,13 @@
             min-height: 0;
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-template-rows: repeat(3, minmax(0, 1fr));
-            gap: clamp(20px, 2.2vw, 34px);
+            grid-template-rows: repeat(4, minmax(0, 1fr));
+            gap: clamp(12px, 1.8vw, 24px) !important;
             align-items: stretch;
         }
         .book-card,
         .book-card[style] {
+            box-sizing: border-box;
             width: auto !important;
             min-width: 0;
             min-height: 0;
@@ -105,7 +106,7 @@
         .cover-frame {
             display: block;
             flex: 0 0 auto;
-            height: clamp(116px, 19vh, 176px);
+            height: clamp(88px, 12vh, 126px);
             max-width: 48%;
             overflow: hidden;
             border-radius: 8px;
@@ -136,21 +137,32 @@
             letter-spacing: 0.12em !important;
         }
         /* Only let the shelf scroll after shrinking it would make the books impractically small. */
-        @media (min-width: 701px) and (max-height: 620px) {
+        @media (min-width: 701px) and (max-height: 900px) {
             #entrance-overlay {
                 display: flex !important;
                 flex-direction: column;
                 justify-content: flex-start !important;
                 overflow-y: auto;
-                padding-top: 82px;
-                padding-bottom: 48px;
+                padding: 64px 24px 20px;
+                gap: 12px;
             }
-            #main-title { flex: 0 0 auto; }
+            #main-title {
+                flex: 0 0 auto;
+                align-self: center;
+                font-size: clamp(1.75rem, 3.6vw, 2.5rem) !important;
+            }
             #entrance-overlay > div:nth-of-type(2) {
-                height: 560px;
-                flex: 0 0 560px;
-                margin-top: 32px;
+                width: min(96vw, 960px);
+                height: max(540px, calc(100vh - 160px));
+                flex: 0 0 max(540px, calc(100vh - 160px));
+                margin-top: 0;
             }
+            .book-card { padding: 8px 12px; }
+            .cover-frame { height: clamp(80px, 12vh, 110px); }
+        }
+        @media (min-width: 701px) and (max-height: 620px) {
+            .book-card { padding: 8px 10px; }
+            .cover-frame { height: clamp(72px, 12vh, 92px); }
         }
         @media (max-width: 700px) {
             #entrance-overlay {
@@ -234,6 +246,20 @@
                     <p class="b-cat" style="margin-top: 12px; font-size: 0.9rem; opacity: 0.7; font-weight: 400; letter-spacing: 2px;">桃園戶海系列</p>
                 </div>
             </a>
+            <a href="viewer.html?book=jiji&lang=zh-TW" class="book-card book-link" data-book="jiji">
+                <span class="cover-frame"><img src="pages_jiji_tw/page_001.webp" class="cover-img" alt="Cover"></span>
+                <div class="book-meta">
+                    <h2 class="b-title" style="font-size: 1.6rem; margin: 0; font-weight: 600; letter-spacing: 1px;">暴躁章魚吉吉</h2>
+                    <p class="b-cat" style="margin-top: 12px; font-size: 0.9rem; opacity: 0.7; font-weight: 400; letter-spacing: 2px;">桃園戶海系列</p>
+                </div>
+            </a>
+            <a href="viewer.html?book=tern&lang=zh-TW" class="book-card book-link" data-book="tern">
+                <span class="cover-frame"><img src="pages_tern_tw/page_001.webp" class="cover-img" alt="Cover"></span>
+                <div class="book-meta">
+                    <h2 class="b-title" style="font-size: 1.6rem; margin: 0; font-weight: 600; letter-spacing: 1px;">小燕鷗的長途旅行</h2>
+                    <p class="b-cat" style="margin-top: 12px; font-size: 0.9rem; opacity: 0.7; font-weight: 400; letter-spacing: 2px;">桃園戶海系列</p>
+                </div>
+            </a>
         </div>
     </div>
     </div>
@@ -251,7 +277,9 @@
                     zaojiao_story: { title: '藻礁繪本', cat: '桃園戶海系列' },
                     penghu_shihu: { title: '石滬爺爺說故事', cat: '桃園戶海系列' },
                     nautilus: { title: '活化石的心聲—鸚鵡螺', cat: '桃園戶海系列' },
-                    chequbei: { title: '守護海中玫瑰—硨磲貝', cat: '桃園戶海系列' }
+                    chequbei: { title: '守護海中玫瑰—硨磲貝', cat: '桃園戶海系列' },
+                    jiji: { title: '暴躁章魚吉吉', cat: '桃園戶海系列' },
+                    tern: { title: '小燕鷗的長途旅行', cat: '桃園戶海系列' }
                 }
             },
             'en': {
@@ -263,7 +291,9 @@
                     zaojiao_story: { title: 'Algal Reef Picture Book', cat: 'Taoyuan Coastal Series' },
                     penghu_shihu: { title: 'Grandpa Stone Weir Tells a Story', cat: 'Taoyuan Coastal Series' },
                     nautilus: { title: 'Voice of a Living Fossil: The Nautilus', cat: 'Taoyuan Coastal Series' },
-                    chequbei: { title: 'Guardians of the Sea Rose: Giant Clam', cat: 'Taoyuan Coastal Series' }
+                    chequbei: { title: 'Guardians of the Sea Rose: Giant Clam', cat: 'Taoyuan Coastal Series' },
+                    jiji: { title: 'The Bad-Tempered Octopus, Jiji', cat: 'Taoyuan Coastal Series' },
+                    tern: { title: 'The Little Tern’s Long Journey', cat: 'Taoyuan Coastal Series' }
                 }
             }
         };

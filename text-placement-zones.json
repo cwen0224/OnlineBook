@@ -3457,6 +3457,62 @@
           "bottomStripText": "Since the end of 2022, community members have worked together to protect the clams and keep watch over them. Though they faced many challenges, they did not lose heart. Each trial made them more determined, so that the giant clams in this East Coast harbor community can live safely and sustainably."
         }
       ]
+    },
+    "jiji": {
+      "pageCount": 18,
+      "sourceManifest": "book_jiji_zh-TW.json",
+      "pages": [
+        { "page": 1, "image": "pages_jiji_tw/page_001.webp", "width": 2105, "height": 1489, "bottomStripText": "The Bad-Tempered Octopus, Jiji\n\nHis transformation was not accidental…" },
+        { "page": 2, "image": "pages_jiji_tw/page_002.webp", "width": 2105, "height": 1489, "bottomStripText": "Deep beneath the sea lived a very bad-tempered octopus named Jiji." },
+        { "page": 3, "image": "pages_jiji_tw/page_003.webp", "width": 2105, "height": 1489, "bottomStripText": "He often got angry, and his arms were always covered in ink. He would even use his ink to frighten others." },
+        { "page": 4, "image": "pages_jiji_tw/page_004.webp", "width": 2105, "height": 1489, "bottomStripText": "Everyone was very afraid of him and dared not go near. Jiji thought this was wonderful, because no one dared to provoke him." },
+        { "page": 5, "image": "pages_jiji_tw/page_005.webp", "width": 2105, "height": 1489, "bottomStripText": "One day, a group of curious little clownfish came to this part of the sea. They watched Jiji with interest." },
+        { "page": 6, "image": "pages_jiji_tw/page_006.webp", "width": 2105, "height": 1489, "bottomStripText": "The bad-tempered Jiji shouted, “What are you doing here? Are you trying to steal my territory?” Before the clownfish could answer, Jiji let out a spray of black ink." },
+        { "page": 7, "image": "pages_jiji_tw/page_007.webp", "width": 2105, "height": 1489, "bottomStripText": "The little clownfish was sprayed and fainted. Jiji leaned in and saw a birthday card beside the little fish. The clownfish had come to wish him a happy birthday. Jiji felt sorry for what he had done." },
+        { "page": 8, "image": "pages_jiji_tw/page_008.webp", "width": 2105, "height": 1489, "bottomStripText": "Jiji regretted his past behavior. He decided to change: he would stop losing his temper and would no longer bully others. He discovered that his ink could be useful. After the doctor finished treating the little fish, Jiji used his ink to numb the patient so the fish would not be afraid of the needle." },
+        { "page": 9, "image": "pages_jiji_tw/page_009.webp", "width": 2105, "height": 1489, "bottomStripText": "After the little fish recovered, it came to thank Jiji. Jiji was very happy." },
+        { "page": 10, "image": "pages_jiji_tw/page_010.webp", "width": 2105, "height": 1489, "bottomStripText": "The little fish had no ink for its school assignment, so Jiji helped by adding ink to the fish’s pen. That way, the little fish could keep learning instead of being held back for not having ink." },
+        { "page": 11, "image": "pages_jiji_tw/page_011.webp", "width": 2105, "height": 1489, "bottomStripText": "Jiji also helped Father Fish repaint the walls at home, giving the room a fresh new look. The fish family chatted happily and could not stop smiling." },
+        { "page": 12, "image": "pages_jiji_tw/page_012.webp", "width": 2105, "height": 1489, "bottomStripText": "One day, Jiji noticed lots of discarded trash polluting the ocean." },
+        { "page": 13, "image": "pages_jiji_tw/page_013.webp", "width": 2105, "height": 1489, "bottomStripText": "Jiji called his good friends over, inviting everyone to clean up the ocean together." },
+        { "page": 14, "image": "pages_jiji_tw/page_014.webp", "width": 2105, "height": 1489, "bottomStripText": "Jiji decided to use his rich, dark ink to write a slogan on a rock." },
+        { "page": 15, "image": "pages_jiji_tw/page_015.webp", "width": 2105, "height": 1489, "bottomStripText": "He carefully wrote “Protect the Ocean—Everyone Is Responsible,” so that all the tourists playing along the shore could see it." },
+        { "page": 16, "image": "pages_jiji_tw/page_016.webp", "width": 2105, "height": 1489, "bottomStripText": "Jiji and a group of friends also picked up trash in the ocean, gathering plastic bags and bottles and cleaning everything up." },
+        { "page": 17, "image": "pages_jiji_tw/page_017.webp", "width": 2105, "height": 1489, "bottomStripText": "Everyone saw that Jiji had changed. They were no longer afraid of him, and they chose him to be the captain of the Ocean Protection Team. From then on, Jiji sincerely protected the ocean." },
+        { "page": 18, "image": "pages_jiji_tw/page_018.webp", "width": 2105, "height": 1489, "bottomStripText": "This is a story inspired by a true event, reflecting on one’s own actions. Let us see how the story’s main character changed and listen to the voice deep in the author’s heart." }
+      ]
+    },
+    "tern": {
+      "pageCount": 26,
+      "sourceManifest": "book_tern_zh-TW.json",
+      "pages": [
+        { "page": 1, "image": "pages_tern_tw/page_001.webp", "width": 1263, "height": 893, "bottomStripText": "The Little Tern’s Long Journey" },
+        { "page": 2, "image": "pages_tern_tw/page_002.webp", "width": 1263, "height": 893, "bottomStripText": "Every April, Little Terns set out from Australia and travel to Taiwan to breed. Each year, they arrive at the northern tip of Taoyuan, beginning an amazing journey to raise their young in the warm northern summer." },
+        { "page": 3, "image": "pages_tern_tw/page_003.webp", "width": 1263, "height": 893, "bottomStripText": "Bird-loving volunteers from Taoyuan welcomed the Little Terns. They set up decoys on the beach to attract the birds, hoping the terns would stay and raise their chicks." },
+        { "page": 4, "image": "pages_tern_tw/page_004.webp", "width": 1263, "height": 893, "bottomStripText": "Zhuwai Fishing Harbor" },
+        { "page": 5, "image": "pages_tern_tw/page_005.webp", "width": 1263, "height": 893, "bottomStripText": "" },
+        { "page": 6, "image": "pages_tern_tw/page_006.webp", "width": 1263, "height": 893, "bottomStripText": "Little Terns came to Zhuwai Fishing Harbor. They found that its sandy shore was very different from the beaches of their homeland. They also discovered that the harbor is an important habitat for many kinds of migratory birds." },
+        { "page": 7, "image": "pages_tern_tw/page_007.webp", "width": 1263, "height": 893, "bottomStripText": "One day, a little white tern hatched on this beach. He looked just like his mother, but his younger sister was completely different!" },
+        { "page": 8, "image": "pages_tern_tw/page_008.webp", "width": 1263, "height": 893, "bottomStripText": "Before long, Little White’s younger sister hatched too!" },
+        { "page": 9, "image": "pages_tern_tw/page_009.webp", "width": 1263, "height": 893, "bottomStripText": "Little Tern’s father and mother searched the sea and wetlands for food. They caught small fish and shrimp, then returned to feed their chicks." },
+        { "page": 10, "image": "pages_tern_tw/page_010.webp", "width": 1263, "height": 893, "bottomStripText": "Little White and his younger sister grew up under the loving care of their father and mother." },
+        { "page": 11, "image": "pages_tern_tw/page_011.webp", "width": 1263, "height": 893, "bottomStripText": "Little White and his sister learned to walk and catch fish on the beach. Sometimes they also searched for little creatures in the sand and enjoyed the warm sunshine." },
+        { "page": 12, "image": "pages_tern_tw/page_012.webp", "width": 1263, "height": 893, "bottomStripText": "Little White noticed people leaving rubbish on the beach. His parents were worried that someone might get hurt, and hoped people would pick it up." },
+        { "page": 13, "image": "pages_tern_tw/page_013.webp", "width": 1263, "height": 893, "bottomStripText": "" },
+        { "page": 14, "image": "pages_tern_tw/page_014.webp", "width": 1263, "height": 893, "bottomStripText": "In addition to cleaning the beach, volunteers put up a fence to keep stray dogs out of the tern nesting and chick-rearing area." },
+        { "page": 15, "image": "pages_tern_tw/page_015.webp", "width": 1263, "height": 893, "bottomStripText": "As autumn arrived, the temperature gradually grew cooler. Little White and his family prepared to leave Taiwan and fly south to Australia. They traveled together as a family, heading toward the southern hemisphere." },
+        { "page": 16, "image": "pages_tern_tw/page_016.webp", "width": 1263, "height": 893, "bottomStripText": "They passed through the Taiwan Strait and the South China Sea. Little White and his family flew together, following their parents on a perilous journey." },
+        { "page": 17, "image": "pages_tern_tw/page_017.webp", "width": 1263, "height": 893, "bottomStripText": "During the journey, Little White and his family met many friends. They flew beside dolphins and sea turtles, keeping one another company as they crossed the ocean." },
+        { "page": 18, "image": "pages_tern_tw/page_018.webp", "width": 1263, "height": 893, "bottomStripText": "When Little White and his family reached the Philippines, they rested briefly before continuing their long journey. There they met other migratory birds and learned about the lives and stories of birds from other places." },
+        { "page": 19, "image": "pages_tern_tw/page_019.webp", "width": 1263, "height": 893, "bottomStripText": "After crossing the Strait of Malacca, they entered the tropical rainforests of Sumatra. The weather was hot and humid, and they met orangutans. Little White felt very tired, but his parents encouraged him to keep going and prepare for the long journey ahead." },
+        { "page": 20, "image": "pages_tern_tw/page_020.webp", "width": 1263, "height": 893, "bottomStripText": "They flew over the Indian Ocean. The ocean was vast, and this was the most dangerous part of the journey. They had to keep flying until they reached their next stop." },
+        { "page": 21, "image": "pages_tern_tw/page_021.webp", "width": 1263, "height": 893, "bottomStripText": "" },
+        { "page": 22, "image": "pages_tern_tw/page_022.webp", "width": 1263, "height": 893, "bottomStripText": "At last, their journey came to an end, and spring arrived again. Little White and his family, like the other Little Terns, crossed the ocean and began another journey north. They returned to the familiar beaches of Taiwan, where they had hatched, to raise their own young. At last, the family returned home to Australia. There was plenty of food, and the family was reunited in the warmth of summer." },
+        { "page": 23, "image": "pages_tern_tw/page_023.webp", "width": 1263, "height": 893, "bottomStripText": "Little Tern: A Small Shorebird\n\nThe Little Tern is a second-class protected wildlife species in Taiwan. Every year, it comes to Taiwan from April to September to breed. It is the only tern species that breeds in Taiwan. Its breeding plumage has a black cap, white forehead, yellow bill, and orange feet. Non-breeding birds have a white forehead and a dark patch behind the eye.\n\nHabitat: beaches, estuaries, wetlands" },
+        { "page": 24, "image": "pages_tern_tw/page_024.webp", "width": 1263, "height": 893, "bottomStripText": "A Little Tern family may lay one to three eggs in a shallow scrape on the ground. Incubation takes about three weeks, and chicks leave the nest roughly 20–24 days after hatching.\n\nPeople disturb their habitat through construction, recreation, and off-road vehicles. From April through August, protecting nesting beaches and restricting access during breeding season can help Little Terns reproduce safely.\n\nLittle Terns migrate each year, stopping at suitable places to rest along the way." },
+        { "page": 25, "image": "pages_tern_tw/page_025.webp", "width": 1263, "height": 893, "bottomStripText": "Brown Noddy · Crested Tern · Sooty Tern · Chinese Crested Tern" },
+        { "page": 26, "image": "pages_tern_tw/page_026.webp", "width": 1263, "height": 893, "bottomStripText": "White-cheeked Tern · Little Tern · Roseate Tern" }
+      ]
     }
   }
 }

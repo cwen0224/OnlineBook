@@ -4,6 +4,34 @@
  * spread without changing or covering the artwork.
  */
 window.bookTranslations = {
+    tern: [
+        { readerStart: 1, readerEnd: 1, text: `The Little Tern’s Long Journey` },
+        { readerStart: 2, readerEnd: 2, text: `Every April, Little Terns set out from Australia and travel to Taiwan to breed. Each year, they arrive at the northern tip of Taoyuan, beginning an amazing journey to raise their young in the warm northern summer.` },
+        { readerStart: 3, readerEnd: 3, text: `Bird-loving volunteers from Taoyuan welcomed the Little Terns. They set up decoys on the beach to attract the birds, hoping the terns would stay and raise their chicks.` },
+        { readerStart: 4, readerEnd: 4, text: `Zhuwai Fishing Harbor` },
+        { readerStart: 5, readerEnd: 5, text: null },
+        { readerStart: 6, readerEnd: 6, text: `Little Terns came to Zhuwai Fishing Harbor. They found that its sandy shore was very different from the beaches of their homeland. They also discovered that the harbor is an important habitat for many kinds of migratory birds.` },
+        { readerStart: 7, readerEnd: 7, text: `One day, a little white tern hatched on this beach. He looked just like his mother, but his younger sister was completely different!` },
+        { readerStart: 8, readerEnd: 8, text: `Before long, Little White’s younger sister hatched too!` },
+        { readerStart: 9, readerEnd: 9, text: `Little Tern’s father and mother searched the sea and wetlands for food. They caught small fish and shrimp, then returned to feed their chicks.` },
+        { readerStart: 10, readerEnd: 10, text: `Little White and his younger sister grew up under the loving care of their father and mother.` },
+        { readerStart: 11, readerEnd: 11, text: `Little White and his sister learned to walk and catch fish on the beach. Sometimes they also searched for little creatures in the sand and enjoyed the warm sunshine.` },
+        { readerStart: 12, readerEnd: 12, text: `Little White noticed people leaving rubbish on the beach. His parents were worried that someone might get hurt, and hoped people would pick it up.` },
+        { readerStart: 13, readerEnd: 13, text: null },
+        { readerStart: 14, readerEnd: 14, text: `In addition to cleaning the beach, volunteers put up a fence to keep stray dogs out of the tern nesting and chick-rearing area.` },
+        { readerStart: 15, readerEnd: 15, text: `As autumn arrived, the temperature gradually grew cooler. Little White and his family prepared to leave Taiwan and fly south to Australia. They traveled together as a family, heading toward the southern hemisphere.` },
+        { readerStart: 16, readerEnd: 16, text: `They passed through the Taiwan Strait and the South China Sea. Little White and his family flew together, following their parents on a perilous journey.` },
+        { readerStart: 17, readerEnd: 17, text: `During the journey, Little White and his family met many friends. They flew beside dolphins and sea turtles, keeping one another company as they crossed the ocean.` },
+        { readerStart: 18, readerEnd: 18, text: `When Little White and his family reached the Philippines, they rested briefly before continuing their long journey. There they met other migratory birds and learned about the lives and stories of birds from other places.` },
+        { readerStart: 19, readerEnd: 19, text: `After crossing the Strait of Malacca, they entered the tropical rainforests of Sumatra. The weather was hot and humid, and they met orangutans. Little White felt very tired, but his parents encouraged him to keep going and prepare for the long journey ahead.` },
+        { readerStart: 20, readerEnd: 20, text: `They flew over the Indian Ocean. The ocean was vast, and this was the most dangerous part of the journey. They had to keep flying until they reached their next stop.` },
+        { readerStart: 21, readerEnd: 21, text: null },
+        { readerStart: 22, readerEnd: 22, text: `At last, their journey came to an end, and spring arrived again. Little White and his family, like the other Little Terns, crossed the ocean and began another journey north. They returned to the familiar beaches of Taiwan, where they had hatched, to raise their own young. At last, the family returned home to Australia. There was plenty of food, and the family was reunited in the warmth of summer.` },
+        { readerStart: 23, readerEnd: 23, text: `Little Tern: A Small Shorebird\n\nThe Little Tern is a second-class protected wildlife species in Taiwan. Every year, it comes to Taiwan from April to September to breed. It is the only tern species that breeds in Taiwan. Its breeding plumage has a black cap, white forehead, yellow bill, and orange feet. Non-breeding birds have a white forehead and a dark patch behind the eye.\n\nHabitat: beaches, estuaries, wetlands` },
+        { readerStart: 24, readerEnd: 24, text: `A Little Tern family may lay one to three eggs in a shallow scrape on the ground. Incubation takes about three weeks, and chicks leave the nest roughly 20–24 days after hatching.\n\nPeople disturb their habitat through construction, recreation, and off-road vehicles. From April through August, protecting nesting beaches and restricting access during breeding season can help Little Terns reproduce safely.\n\nLittle Terns migrate each year, stopping at suitable places to rest along the way.` },
+        { readerStart: 25, readerEnd: 25, text: `Brown Noddy · Crested Tern · Sooty Tern · Chinese Crested Tern` },
+        { readerStart: 26, readerEnd: 26, text: `White-cheeked Tern · Little Tern · Roseate Tern` }
+    ],
     zaojiao: [
         { start: 1, end: 2, text: `The Datan Algal Reef
 
@@ -94,5 +122,25 @@ Their teamwork had made a difference. The Datan Algal Reef was their home, and i
         { start: 27, end: 28, text: `Xinwu has many different agricultural and fishery products. The diligent Hakka immigrants worked hard on farms and also earned the right to manage the stone tidal weirs. Generation after generation, they have managed, used, and maintained the weirs until today.` },
         { start: 29, end: 30, text: `Grandpa Stone — oh no, Grandpa Stone Tidal Weir — you are such a steadfast and wise person.\n\nHehehehe! Catching fish with stone tidal weirs is environmentally friendly because it happens naturally and produces no carbon dioxide. We should cherish stone tidal weirs and take good care of them, the fish, and the oceans.` },
         { start: 31, end: 32, text: `True! If the ocean is polluted, fish cannot come into the stone tidal weirs. As we enjoy the beauty of the stone tidal weirs, we must also cherish our ocean.` }
-    ]
+    ],
+    jiji: [
+        { readerStart: 1, readerEnd: 1, text: `The Bad-Tempered Octopus, Jiji\n\nHis transformation was not accidental…` },
+        { readerStart: 2, readerEnd: 2, text: `Deep beneath the sea lived a very bad-tempered octopus named Jiji.` },
+        { readerStart: 3, readerEnd: 3, text: `He often got angry, and his arms were always covered in ink. He would even use his ink to frighten others.` },
+        { readerStart: 4, readerEnd: 4, text: `Everyone was very afraid of him and dared not go near. Jiji thought this was wonderful, because no one dared to provoke him.` },
+        { readerStart: 5, readerEnd: 5, text: `One day, a group of curious little clownfish came to this part of the sea. They watched Jiji with interest.` },
+        { readerStart: 6, readerEnd: 6, text: `The bad-tempered Jiji shouted, “What are you doing here? Are you trying to steal my territory?” Before the clownfish could answer, Jiji let out a spray of black ink.` },
+        { readerStart: 7, readerEnd: 7, text: `The little clownfish was sprayed and fainted. Jiji leaned in and saw a birthday card beside the little fish. The clownfish had come to wish him a happy birthday. Jiji felt sorry for what he had done.` },
+        { readerStart: 8, readerEnd: 8, text: `Jiji regretted his past behavior. He decided to change: he would stop losing his temper and would no longer bully others. He discovered that his ink could be useful. After the doctor finished treating the little fish, Jiji used his ink to numb the patient so the fish would not be afraid of the needle.` },
+        { readerStart: 9, readerEnd: 9, text: `After the little fish recovered, it came to thank Jiji. Jiji was very happy.` },
+        { readerStart: 10, readerEnd: 10, text: `The little fish had no ink for its school assignment, so Jiji helped by adding ink to the fish’s pen. That way, the little fish could keep learning instead of being held back for not having ink.` },
+        { readerStart: 11, readerEnd: 11, text: `Jiji also helped Father Fish repaint the walls at home, giving the room a fresh new look. The fish family chatted happily and could not stop smiling.` },
+        { readerStart: 12, readerEnd: 12, text: `One day, Jiji noticed lots of discarded trash polluting the ocean.` },
+        { readerStart: 13, readerEnd: 13, text: `Jiji called his good friends over, inviting everyone to clean up the ocean together.` },
+        { readerStart: 14, readerEnd: 14, text: `Jiji decided to use his rich, dark ink to write a slogan on a rock.` },
+        { readerStart: 15, readerEnd: 15, text: `He carefully wrote “Protect the Ocean—Everyone Is Responsible,” so that all the tourists playing along the shore could see it.` },
+        { readerStart: 16, readerEnd: 16, text: `Jiji and a group of friends also picked up trash in the ocean, gathering plastic bags and bottles and cleaning everything up.` },
+        { readerStart: 17, readerEnd: 17, text: `Everyone saw that Jiji had changed. They were no longer afraid of him, and they chose him to be the captain of the Ocean Protection Team. From then on, Jiji sincerely protected the ocean.` },
+        { readerStart: 18, readerEnd: 18, text: `This is a story inspired by a true event, reflecting on one’s own actions. Let us see how the story’s main character changed and listen to the voice deep in the author’s heart.` }
+    ],
 };
