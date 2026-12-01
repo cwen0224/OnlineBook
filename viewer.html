@@ -218,7 +218,7 @@
             min-height: clamp(96px, var(--english-strip-frame-height, 18vh), 380px);
         }
         body.focus-mode .page-english-strips {
-            width: min(90vw, 900px);
+            width: min(70vw, 760px);
             grid-template-columns: minmax(0, 1fr);
         }
         .page-english-strip-frame {
@@ -354,6 +354,7 @@
                 transform: translateX(-50%) scale(var(--strip-preview-scale, 1));
             }
             .page-english-strips { width: 96vw; gap: 6px; }
+            body.focus-mode .page-english-strips { width: 92vw; }
             .page-english-strips.is-empty { min-height: clamp(88px, var(--english-strip-frame-height, 18vh), 300px); }
             .page-english-strip-frame { height: clamp(88px, var(--english-strip-frame-height, 18vh), 300px); }
             .page-english-strip { padding: 9px 28px 42px 10px; font-size: calc(clamp(14px, 4vw, 16px) * var(--english-text-scale, 1)); line-height: 1.38; }
@@ -1070,7 +1071,7 @@
         const naturalPageHeight = readingMode === 'focus'
             ? Math.min(
                 viewportSceneHeight * 0.94,
-                scene.clientWidth * (window.matchMedia('(max-width: 640px)').matches ? 0.84 : 0.54) * PAGE_RATIO
+                scene.clientWidth * (window.matchMedia('(max-width: 640px)').matches ? 0.84 : 0.68) * PAGE_RATIO
             )
             : Math.min(viewportSceneHeight * 0.94, scene.clientWidth * 0.96 * PAGE_RATIO / 2);
         const naturalStripHeight = strips.offsetHeight;
@@ -1108,7 +1109,7 @@
         const safeHeight = Math.max(0, safeBottom - safeTop);
         const gap = 12;
         const naturalStripHeight = strips.offsetHeight;
-        const naturalPageHeight = scene.clientWidth * (readingMode === 'focus' ? 0.54 : 0.94) * PAGE_RATIO / (readingMode === 'focus' ? 1 : 2);
+        const naturalPageHeight = scene.clientWidth * (readingMode === 'focus' ? 0.84 : 0.94) * PAGE_RATIO / (readingMode === 'focus' ? 1 : 2);
         const compositionHeight = naturalPageHeight + gap + naturalStripHeight;
         const scale = Math.min(1, Math.max(0.05, (safeHeight - gap) / Math.max(1, compositionHeight)));
         const pageHeight = naturalPageHeight * scale;
@@ -1264,7 +1265,7 @@
         const availH = sceneRect.height;
 
         if (readingMode === 'focus') {
-            const focusWidthRatio = window.matchMedia('(max-width: 640px)').matches ? 0.84 : 0.54;
+            const focusWidthRatio = window.matchMedia('(max-width: 640px)').matches ? 0.84 : 0.68;
             const leafH = Math.floor(Math.min(availH * 0.94, availW * focusWidthRatio * PAGE_RATIO));
             const leafW = Math.floor(leafH / PAGE_RATIO);
             return { leafW, leafH, spreadW: leafW * 2, spreadH: leafH };
